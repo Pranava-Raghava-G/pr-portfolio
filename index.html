@@ -763,6 +763,24 @@ img,svg,video{max-width:100%;height:auto}
 .product-demo{display:inline-block;margin-right:24px;font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;color:var(--text);text-decoration:underline;text-underline-offset:4px}
 .project-carousel .carousel-slide img{object-position:center}
 @media(min-width:769px) and (max-width:1100px){.nav-links{gap:16px}.nav-link{letter-spacing:.5px}}
+
+/* Nav: solid warm charcoal with a thin gold line */
+.nav,.nav.scrolled{background:#1b1812;backdrop-filter:none;border-bottom:1px solid rgba(214,178,110,.28)}
+.nav-mobile{background:#1b1812}
+@media(max-width:768px){.bottom-nav{background:#1b1812;border-top-color:rgba(214,178,110,.28)}}
+.more-toggle-wrap{display:flex;justify-content:center;margin:72px 0 0}
+.more-toggle{display:inline-flex;align-items:center;gap:12px;padding:16px 30px;border-radius:40px;border:1px solid var(--accent-amber-border);background:var(--accent-amber-bg);color:var(--accent-amber);font-family:var(--mono);font-size:12px;letter-spacing:1.5px;text-transform:uppercase;cursor:pointer;transition:background .3s ease,transform .3s ease}
+.more-toggle:hover{background:rgba(214,178,110,.26);transform:translateY(-2px)}
+.more-toggle svg{width:14px;height:14px;transition:transform .4s var(--ease-smooth)}
+.more-toggle[aria-expanded="true"] svg{transform:rotate(180deg)}
+.projects-list.more-projects{gap:32px;margin-top:48px}
+.projects-list.more-projects[hidden]{display:none}
+.more-projects .project-row{min-height:0;padding:40px;border:1px solid var(--border);border-radius:20px;background:var(--bg-card);animation:cardOut .7s var(--ease-smooth) both;animation-delay:calc(var(--i) * .22s)}
+#carousel-zeta-medha,#carousel-zeta-tara,#carousel-zeta-college{aspect-ratio:16/9;min-height:0}
+#carousel-zeta-medha .carousel-slides,#carousel-zeta-tara .carousel-slides,#carousel-zeta-college .carousel-slides{min-height:0}
+@keyframes cardOut{from{opacity:0;transform:translateY(-60px) scale(.94)}to{opacity:1;transform:none}}
+@media(max-width:768px){.more-projects .project-row{padding:22px 16px}}
+@media(prefers-reduced-motion:reduce){.more-projects .project-row{animation:none}}
 </style>
 </head>
 <body>
@@ -926,7 +944,7 @@ img,svg,video{max-width:100%;height:auto}
 <h2 class="section-title">Manager, Product &amp; Strategy.<br>Fixing how work gets done.</h2>
 <p class="section-subtitle">I work alongside the founder, mapping each process end to end, digitising it, and building internal systems that help the business grow faster.</p>
 </div>
-<div class="role-highlight reveal">Over 80% less spillage within 3 weeks of going digital: fewer missed and wrong orders, and less time and cost lost to re-dispatch.</div>
+<div class="role-highlight reveal">Over 80% less spillage within 3 weeks of joining. Fewer orders are missed or sent wrong, so we spend less time and money sending them again.</div>
 <div class="projects-list">
 <article class="project-row project-row--text-first reveal" data-story="rdp-courier">
   <div class="project-data">
@@ -961,8 +979,9 @@ img,svg,video{max-width:100%;height:auto}
 <p class="section-label amber">02 · Zetaacraft Projects</p>
 <h2 class="section-title">Products that shipped.<br>Outcomes that mattered.</h2>
 <p class="section-subtitle">Deep dives into the problems I've solved and the impact I've driven across Zetaacraft initiatives.</p>
-<p class="section-subtitle">Beyond client work, we now build in-house products, starting with ERPs for hospitals and colleges. Demos for one hospital and one college have gone well, and final dates are being confirmed.</p>
+<p class="section-subtitle">Beyond client work, we now build in-house products: a Hospital ERP, a College ERP and Taskya. Demos for one hospital and one college have gone well, and final dates are being confirmed.</p>
 </div>
+<div class="role-highlight reveal">₹3 lakh+ revenue generated for Zetaacraft through projects, products and college workshops.</div>
 <div class="projects-list">
 <article class="project-row project-row--text-first reveal" data-story="zeta-hospital">
   <div class="project-data">
@@ -990,9 +1009,121 @@ img,svg,video{max-width:100%;height:auto}
       </div>
   </div>
 </article>
+<article class="project-row project-row--image-first reveal" data-story="zeta-college">
+  <div class="project-data">
+    <span class="project-number">02 / IN-HOUSE PRODUCT</span>
+    <span class="project-category" style="color:var(--accent-amber)">EDUCATION · ERP</span>
+    <h3 class="project-title">College ERP</h3>
+    <p class="project-desc">Attendance, marks, fees and notices, shown simply for students, parents, staff and management.</p>
+  </div>
+  <div class="project-visual">
+    <div class="project-carousel" id="carousel-zeta-college">
+      <div class="carousel-slides"></div>
+    </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-college', -1)">‹</button>
+        <div class="carousel-dots"></div>
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-college', 1)">›</button>
+      </div>
+  </div>
+</article>
+<article class="project-row project-row--text-first reveal" data-story="zeta-taskya">
+  <div class="project-visual">
+    <div class="project-carousel" id="carousel-zeta-taskya">
+      <div class="carousel-slides"></div>
+    </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-taskya', -1)">‹</button>
+        <div class="carousel-dots"></div>
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-taskya', 1)">›</button>
+      </div>
+  </div>
+  <div class="project-data">
+    <span class="project-number">03 / IN-HOUSE PRODUCT</span>
+    <span class="project-category" style="color:var(--accent-amber)">TASK MANAGEMENT · AI</span>
+    <h3 class="project-title">Taskya</h3>
+    <p class="project-desc">An AI-assisted task-management product designed to turn fragmented intent into an organized prompt → plan → execute workflow.</p>
+    <div class="project-metrics">
+      <div class="project-metric"><div class="project-metric-val">B2C</div><div class="project-metric-lbl">TASK MANAGEMENT</div></div>
+      <div class="project-metric"><div class="project-metric-val">AI-ASSISTED</div><div class="project-metric-lbl">WORKFLOW</div></div>
+      <div class="project-metric"><div class="project-metric-val">0 → 1</div><div class="project-metric-lbl">PRODUCT</div></div>
+    </div>
+    <button class="project-cta" style="color:var(--accent-amber)">View Case Study <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+</article>
+</div>
+<div class="more-toggle-wrap"><button type="button" class="more-toggle" id="moreToggle" aria-expanded="false" aria-controls="moreProjects"><span>View more projects</span><svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 6l5 5 5-5" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button></div>
+<div class="projects-list more-projects" id="moreProjects" hidden>
+<article class="project-row project-row--text-first reveal" data-story="zeta-medha">
+  <div class="project-data">
+    <span class="project-number">04 / CLIENT PRODUCT</span>
+    <span class="project-category" style="color:var(--accent-amber)">EXAM PREP · WEB</span>
+    <h3 class="project-title">Medha Mitra</h3>
+    <p class="project-desc">Timed mock tests and a daily quiz in English and Telugu, with a dashboard that tracks streaks, scores and subject strengths.</p>
+  </div>
+  <div class="project-visual">
+    <div class="project-carousel" id="carousel-zeta-medha">
+      <div class="carousel-slides"></div>
+    </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-medha', -1)">‹</button>
+        <div class="carousel-dots"></div>
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-medha', 1)">›</button>
+      </div>
+  </div>
+</article>
+<article class="project-row project-row--image-first reveal no-image" data-story="zeta-prabha">
+  <div class="project-data">
+    <span class="project-number">05 / PROJECT</span>
+    <span class="project-category" style="color:var(--accent-amber)">HOME FOODS</span>
+    <h3 class="project-title">Prabha Home Foods</h3>
+    <p class="project-desc">Screenshots and details coming soon.</p>
+  </div>
+</article>
+<article class="project-row project-row--text-first reveal" data-story="zeta-tara">
+  <div class="project-data">
+    <span class="project-number">06 / CLIENT PRODUCT</span>
+    <span class="project-category" style="color:var(--accent-amber)">FINANCE · BILLING</span>
+    <h3 class="project-title">Tara Industries</h3>
+    <p class="project-desc">Revenue, expenses and profit for the month at a glance, with bills, due dates and payment status in one place.</p>
+  </div>
+  <div class="project-visual">
+    <div class="project-carousel" id="carousel-zeta-tara">
+      <div class="carousel-slides"></div>
+    </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-tara', -1)">‹</button>
+        <div class="carousel-dots"></div>
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-tara', 1)">›</button>
+      </div>
+  </div>
+</article>
+<article class="project-row project-row--image-first reveal" data-story="zeta-aarya">
+  <div class="project-data">
+    <span class="project-number">07 / CLIENT PRODUCT</span>
+    <span class="project-category" style="color:var(--accent-amber)">BRAND · WEB</span>
+    <h3 class="project-title">Aarya Brahmana Ruchulu</h3>
+    <p class="project-desc">A customer-facing product showcase designed around the client's brand, product categories, and ordering flow — deployed under Zetaacraft domain.</p>
+    <div class="project-metrics">
+      <div class="project-metric"><div class="project-metric-val">CLIENT</div><div class="project-metric-lbl">PRODUCT</div></div>
+      <div class="project-metric"><div class="project-metric-val">BRAND & WEB</div><div class="project-metric-lbl">DEPLOYED ON ZETAACRAFT</div></div>
+    </div>
+    <button class="project-cta" style="color:var(--accent-amber)">View Case Study <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
+  </div>
+  <div class="project-visual">
+    <div class="project-carousel" id="carousel-zeta-aarya">
+      <div class="carousel-slides"></div>
+    </div>
+      <div class="carousel-controls">
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-aarya', -1)">‹</button>
+        <div class="carousel-dots"></div>
+        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-aarya', 1)">›</button>
+      </div>
+  </div>
+</article>
 <article class="project-row project-row--image-first reveal" data-story="zeta-erp">
   <div class="project-data">
-    <span class="project-number">02 / 0 → 1 PRODUCT</span>
+    <span class="project-number">08 / 0 → 1 PRODUCT</span>
     <span class="project-category" style="color:var(--accent-amber)">ERP · OPERATIONS</span>
     <h3 class="project-title">Unified Operations ERP</h3>
     <p class="project-desc">Replaced fragmented operational workflows with a modular ERP connecting inventory, sales, and finance through centralized data, role-based access, and live dashboards.</p>
@@ -1011,53 +1142,6 @@ img,svg,video{max-width:100%;height:auto}
         <button class="carousel-btn" onclick="changeSlide('carousel-zeta-erp', -1)">‹</button>
         <div class="carousel-dots"></div>
         <button class="carousel-btn" onclick="changeSlide('carousel-zeta-erp', 1)">›</button>
-      </div>
-  </div>
-</article>
-<article class="project-row project-row--text-first reveal" data-story="zeta-taskya">
-  <div class="project-visual">
-    <div class="project-carousel" id="carousel-zeta-taskya">
-      <div class="carousel-slides"></div>
-    </div>
-      <div class="carousel-controls">
-        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-taskya', -1)">‹</button>
-        <div class="carousel-dots"></div>
-        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-taskya', 1)">›</button>
-      </div>
-  </div>
-  <div class="project-data">
-    <span class="project-number">03 / B2C PRODUCT</span>
-    <span class="project-category" style="color:var(--accent-amber)">TASK MANAGEMENT · AI</span>
-    <h3 class="project-title">Taskya</h3>
-    <p class="project-desc">An AI-assisted task-management product designed to turn fragmented intent into an organized prompt → plan → execute workflow.</p>
-    <div class="project-metrics">
-      <div class="project-metric"><div class="project-metric-val">B2C</div><div class="project-metric-lbl">TASK MANAGEMENT</div></div>
-      <div class="project-metric"><div class="project-metric-val">AI-ASSISTED</div><div class="project-metric-lbl">WORKFLOW</div></div>
-      <div class="project-metric"><div class="project-metric-val">0 → 1</div><div class="project-metric-lbl">PRODUCT</div></div>
-    </div>
-    <button class="project-cta" style="color:var(--accent-amber)">View Case Study <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-</article>
-<article class="project-row project-row--image-first reveal" data-story="zeta-aarya">
-  <div class="project-data">
-    <span class="project-number">04 / CLIENT PRODUCT</span>
-    <span class="project-category" style="color:var(--accent-amber)">BRAND · WEB</span>
-    <h3 class="project-title">Aarya Brahmana Ruchulu</h3>
-    <p class="project-desc">A customer-facing product showcase designed around the client's brand, product categories, and ordering flow — deployed under Zetaacraft domain.</p>
-    <div class="project-metrics">
-      <div class="project-metric"><div class="project-metric-val">CLIENT</div><div class="project-metric-lbl">PRODUCT</div></div>
-      <div class="project-metric"><div class="project-metric-val">BRAND & WEB</div><div class="project-metric-lbl">DEPLOYED ON ZETAACRAFT</div></div>
-    </div>
-    <button class="project-cta" style="color:var(--accent-amber)">View Case Study <svg viewBox="0 0 16 16" fill="none"><path d="M3 8h10M9 4l4 4-4 4" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
-  </div>
-  <div class="project-visual">
-    <div class="project-carousel" id="carousel-zeta-aarya">
-      <div class="carousel-slides"></div>
-    </div>
-      <div class="carousel-controls">
-        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-aarya', -1)">‹</button>
-        <div class="carousel-dots"></div>
-        <button class="carousel-btn" onclick="changeSlide('carousel-zeta-aarya', 1)">›</button>
       </div>
   </div>
 </article>
@@ -1135,7 +1219,7 @@ img,svg,video{max-width:100%;height:auto}
 <p class="section-label lavender">05 · Skills & Metrics</p>
 <h2 class="section-title reveal">A working system, not a list.</h2>
 <div class="skills-metrics">
-<div class="skill-metric reveal"><div class="skill-metric-val">4+</div><div class="skill-metric-lbl">Products Built</div></div>
+<div class="skill-metric reveal"><div class="skill-metric-val">10+</div><div class="skill-metric-lbl">Products Built</div></div>
 <div class="skill-metric reveal"><div class="skill-metric-val">25+</div><div class="skill-metric-lbl">Features Delivered</div></div>
 <div class="skill-metric reveal"><div class="skill-metric-val">15%</div><div class="skill-metric-lbl">Perf. Improvement</div></div>
 <div class="skill-metric reveal"><div class="skill-metric-val">35%</div><div class="skill-metric-lbl">QA Efficiency</div></div>
@@ -1205,6 +1289,9 @@ const PROJECT_IMAGES = {
   'rdp-courier': ['images/rdp/booking.jpg', 'images/rdp/orders.jpg', 'images/rdp/progress.jpg', 'images/rdp/labels.jpg'],
   'zeta-hospital': ['images/hospital/login.jpg', 'images/hospital/alarm.jpg', 'images/hospital/beds.jpg', 'images/hospital/queue.jpg'],
   'zeta-erp': ['images/erp/school.jpg'],
+  'zeta-college': ['images/college/login.jpg'],
+  'zeta-medha': ['images/medhamitra/home.jpg', 'images/medhamitra/dashboard.jpg', 'images/medhamitra/test.jpg'],
+  'zeta-tara': ['images/tara/glance.jpg', 'images/tara/added.jpg', 'images/tara/bills.jpg'],
   'zeta-taskya': ['images/taskya/screen1.jpg'],
   'zeta-aarya': ['images/aarya/homepage.jpg', 'images/aarya/products.jpg', 'images/aarya/ordering.jpg'],
   'stack-yms': ['images/stack/yms1.jpg', 'images/stack/yms2.jpg'],
@@ -1852,6 +1939,15 @@ function init(){
 
 if(document.readyState==='loading')document.addEventListener('DOMContentLoaded',init);
 else init();
+})();
+
+/* View more projects: cards come out one by one */
+(()=>{const b=document.getElementById('moreToggle'),list=document.getElementById('moreProjects');if(!b||!list)return;
+  list.querySelectorAll('.project-row').forEach((r,i)=>r.style.setProperty('--i',i));
+  b.addEventListener('click',()=>{const open=list.hidden;list.hidden=!open;
+    if(open)list.querySelectorAll('.project-row').forEach(r=>r.classList.add('revealed'));
+    b.setAttribute('aria-expanded',open);b.querySelector('span').textContent=open?'Show fewer projects':'View more projects';
+    if(!open)b.scrollIntoView({behavior:'smooth',block:'center'});});
 })();
 </script>
 </body>
